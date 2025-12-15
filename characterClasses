@@ -1,0 +1,344 @@
+const barbarian = {
+    abreviation: "brb",
+    name:"Barbaro",
+    description:"",
+
+    attackBase:function(level){return level;},
+    fortitudeBase: function(level){ return 2 + Math.floor((level /2));},
+    reflexesBase: function(level){ Math.floor(level /3);},
+    willBase: function(level){ Math.floor(level /3);},
+    
+    spellSlots:function(level)
+    {
+        return null;
+    },
+
+    classFeatures:[
+        {level:1, name:"Movimento Rápido"},
+        {level:1, name:"Iletrado"},
+        {level:1, name:"Fúria 1/dia"},
+        {level:2, name:"Esquiva Sobrenatural I"},
+        {level:3, name:"Sentir Armadilhas +1"},
+        {level:4, name:"Furia 2/dia", replaces:"Fúria 1/dia"},
+        {level:5, name:"Esquiva Sobrenatural II"},
+        {level:6, name:"Sentir Armadilhas +2", replaces:"Sentir Armadilhas +1"},
+        {level:7, name:"Redução de Dano 1/-"},
+        {level:8, name:"Furia 3/dia", replaces:"Furia 2/dia"},
+        {level:9, name:"Sentir Armadilhas +3", replaces:"Sentir Armadilhas +2"},
+        {level:10, name:"Redução de Dano 2/-", replaces:"Redução de Dano 1/-"},
+        {level:11, name:"Furia Maior"},
+        {level:12, name:"Furia 4/dia", replaces:"Furia 3/dia"},
+        {level:12, name:"Sentir Armadilhas +4", replaces:"Sentir Armadilhas +3"},
+        {level:13, name:"Redução de Dano 3/-", replaces:"Redução de Dano 2/-"},
+        {level:14, name:"Vontade de ferro"},
+        {level:15, name:"Sentir Armadilhas +5", replaces:"Sentir Armadilhas +4"},
+        {level:16, name:"Redução de Dano 4/-", replaces:"Redução de Dano 3/-"},
+        {level:16, name:"Furia 5/dia", replaces:"Furia 4/dia"},
+        {level:17, name:"Furia Incansável"},
+        {level:18, name:"Sentir Armadilhas +6", replaces:"Sentir Armadilhas +5"},
+        {level:19, name:"Redução de Dano 5/-", replaces:"Redução de Dano 4/-"},
+        {level:20, name:"Furia Poderosa"},
+        {level:20, name:"Furia 6/dia", replaces:"Furia 5/dia"}
+    ],
+    
+    bonusFeats:function(level){return 0;},
+    skillPoints:function(level, intMod) { return (level + 3) * (4 + intMod); }
+};
+
+const bard = {
+    abreviation: "brd",
+    name:"Bardo",
+    description:"",
+
+    attackBase:function(level){return Math.floor(level * 3/4);},
+
+    fortitudeBase: function(level){ return Math.floor(level /3);},
+    reflexesBase: function(level){ return 2 + Math.floor((level /2));},
+    willBase: function(level){ return 2 + Math.floor((level /2));},
+    
+    spellSlotTable: [
+        [2],
+        [3,0],
+        [3,1],
+        [3,2,0],
+        [3,3,1],
+        [3,3,2],
+        [3,3,2,0],
+        [3,3,3,1],
+        [3,3,3,2],
+        [3,3,3,2,0],
+        [3,3,3,3,1],
+        [3,3,3,3,2],
+        [3,3,3,3,2,0],
+        [4,3,3,3,3,1],
+        [4,4,3,3,3,2],
+        [4,4,4,3,3,2,0],
+        [4,4,4,4,3,3,1],
+        [4,4,4,4,4,3,2],
+        [4,4,4,4,4,4,3],
+        [4,4,4,4,4,4,4],
+    ],
+
+    spellSlots:function(level)
+    {
+        if (level <1) return null;
+        if (level >= 20) return this.spellSlotTable[19];
+        return this.spellSlotTable[level-1];
+    },
+
+    classFeatures:[
+        {level:1, name:"Musica de Bardo"},
+        {level:1, name:"Conhecimento de Bardo"},
+        {level:1, name:"Fascinar"},
+        {level:1, name:"Contra-som"},
+        {level:1, name:"Inspirar Coragem +1"},
+        {level:3, name:"Inspirar Competencia +1"},
+        {level:6, name:"Sugestão"},
+        {level:8, name:"Inspirar Coragem +2", replaces:"Inspirar Coragem +1"},
+        {level:9, name:"Inspirar Grandeza"},
+        {level:12, name:"Som da liberdade"},
+        {level:14, name:"Inspirar Coragem +3", replaces:"Inspirar Coragem +2"},
+        {level:15, name:"Inspirar Heroísmo"},
+        {level:18, name:"Sugestão em Massa"},
+        {level:20, name:"Inspirar Coragem +4", replaces:"Inspirar Coragem +3"},
+    ],
+    
+    bonusFeats:function(level){return 0;},
+    skillPoints:function(level, intMod) { return (level + 3) * (6 + intMod); }
+};
+
+const cleric = {
+    abreviation: "clr",
+    name:"Clérigo",
+    description:"",
+
+    attackBase:function(level){return Math.floor(level * 3/4);},
+
+    fortitudeBase: function(level){ return 2 + Math.floor((level /2));},
+    reflexesBase: function(level){ return Math.floor(level /3);},
+    willBase: function(level){ return 2 + Math.floor((level /2));},
+    
+    spellSlotTable: [
+        ["3" , "1 + 1"],
+        ["4" , "2 + 1"],
+        ["4" , "2 + 1" , "1 + 1"],
+        ["5" , "3 + 1" , "2 + 1"],
+        ["5" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["5" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "4 + 1" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["6" , "4 + 1" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "4 + 1" , "4 + 1" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["6" , "4 + 1" , "4 + 1" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["6" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "2 + 1" , "1 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "3 + 1" , "2 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "5 + 1" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "3 + 1" , "3 + 1"],
+        ["6" , "5 + 1" , "5 + 1" , "5 + 1" , "5 + 1" , "5 + 1" , "4 + 1" , "4 + 1" , "4 + 1" , "4 + 1"]
+    ],
+
+    spellSlots:function(level)
+    {
+        if (level <1) return null;
+        if (level >= 20) return this.spellSlotTable[19];
+        return this.spellSlotTable[level-1];
+    },
+
+    classFeatures:[
+        {level:1, name:"Expulsar Mortos Vivos"},
+    ],
+    
+    bonusFeats:function(level){return 0;},
+    skillPoints:function(level, intMod) { return (level + 3) * (2 + intMod); }
+};
+
+const druid = {
+    abreviation: "drd",
+    name:"Druida",
+    description:"",
+
+    attackBase:function(level){return Math.floor(level * 3/4);},
+
+    fortitudeBase: function(level){ return 2 + Math.floor((level /2));},
+    reflexesBase: function(level){ return Math.floor(level /3);},
+    willBase: function(level){ return 2 + Math.floor((level /2));},
+    
+    spellSlotTable: [
+        [3 , 1],
+        [4 , 2],
+        [4 , 2 , 1],
+        [5 , 3 , 2],
+        [5 , 3 , 2 , 1],
+        [5 , 3 , 3 , 2],
+        [6 , 4 , 3 , 2 , 1],
+        [6 , 4 , 3 , 3 , 2],
+        [6 , 4 , 4 , 3 , 2 , 1],
+        [6 , 4 , 4 , 3 , 3 , 2],
+        [6 , 5 , 4 , 4 , 3 , 2 , 1],
+        [6 , 5 , 4 , 4 , 3 , 3 , 2],
+        [6 , 5 , 5 , 4 , 4 , 3 , 2 , 1],
+        [6 , 5 , 5 , 4 , 4 , 3 , 3 , 2],
+        [6 , 5 , 5 , 5 , 4 , 4 , 3 , 2 , 1],
+        [6 , 5 , 5 , 5 , 4 , 4 , 3 , 3 , 2],
+        [6 , 5 , 5 , 5 , 5 , 4 , 4 , 3 , 2 , 1],
+        [6 , 5 , 5 , 5 , 5 , 4 , 4 , 3 , 3 , 2],
+        [6 , 5 , 5 , 5 , 5 , 5 , 4 , 4 , 3 , 3],
+        [6 , 5 , 5 , 5 , 5 , 5 , 4 , 4 , 4 , 4]
+    ],
+
+    spellSlots:function(level)
+    {
+        if (level <1) return null;
+        if (level >= 20) return this.spellSlotTable[19];
+        return this.spellSlotTable[level-1];
+    },
+
+    classFeatures:[
+        {level:1, name:"Companheiro Animal"},
+        {level:1, name:"Sentido da natureza"},
+        {level:1, name:"Empatia com animais"},
+        {level:2, name:"Caminho da natureza"},
+        {level:3, name:"Passos sem pegadas"},
+        {level:4, name:"Resistencia faérica"},
+        {level:5, name:"Forma Selvagem (1/dia)"},
+        {level:6, name:"Forma Selvagem (2/dia)", replaces: "Forma Selvagem (1/dia)"},
+        {level:7, name:"Forma Selvagem (3/dia)", replaces: "Forma Selvagem (2/dia)"},
+        {level:8, name:"Forma Selvagem (Grande)"},
+        {level:9, name:"Imunidade a Veneno"},
+        {level:10, name:"Forma Selvagem (4/dia)", replaces: "Forma Selvagem (3/dia)"},
+        {level:11, name:"Forma Selvagem (Minuscula)"},
+        {level:12, name:"Forma Selvagem (Plantas)"},
+        {level:13, name:"Mil Faces"},
+        {level:14, name:"Forma Selvagem (5/dia)", replaces: "Forma Selvagem (4/dia)"},
+        {level:15, name:"Corpo Atemporal"},
+        {level:15, name:"Forma Selvagem Enorme"},
+        {level:16, name:"Forma Elemental (1/dia)"},
+        {level:18, name:"Forma Elemental (2/dia)", replaces:"Forma Elemental (1/dia)"},
+        {level:18, name:"Forma Selvagem (6/dia)", replaces: "Forma Selvagem (5/dia)"},
+        {level:20, name:"Forma Elemental (3/dia)", replaces:"Forma Elemental (2/dia)"},
+        {level:20, name:"Forma Elemental Enorme"},
+    ],
+    
+    bonusFeats:function(level){return 0;},
+    skillPoints:function(level, intMod) { return (level + 3) * (4 + intMod); }
+};
+
+const fighter = 
+{
+    abreviation: "gue",
+    name:"Guerreiro",
+    description:"",
+
+    attackBase:function(level){return level;},
+
+    fortitudeBase: function(level){ return 2 + Math.floor((level /2));},
+    reflexesBase: function(level){ return Math.floor(level /3);},
+    willBase: function(level){ return Math.floor(level /3);},
+    
+    spellSlotTable: [],
+    spellSlots:function(level) { return null },
+    classFeatures:[],
+    
+    bonusFeats:function(level){return 1 + Math.floor(level/2);},
+
+    skillPoints:function(level, intMod) { return (level + 3) * (2 + intMod); }
+};
+
+const monk = {
+    abreviation:"mng",
+    name:"Monge",
+    description:"",
+
+    attackBase:function(level){return Math.floor(level * 3/4);},
+
+    fortitudeBase: function(level){ return 2 + Math.floor((level /2));},
+    reflexesBase: function(level){ return 2 + Math.floor((level /2));},
+    willBase: function(level){ return 2 + Math.floor((level /2));},
+
+    spellSlotTable: [],
+    spellSlots:function(level) { return null },
+
+    classFeatures:[
+        {level:1, name:"Ataque desarmado (1d6)"},
+        {level:4, name:"Ataque desarmado (1d8)"},
+        {level:8, name:"Ataque desarmado (1d10)"},
+        {level:12, name:"Ataque desarmado (2d6)"},
+        {level:16, name:"Ataque desarmado (2d8)"},
+        {level:20, name:"Ataque desarmado (2d10)"},
+        
+        {level:1, name:"Rajada de golpes (-2/-2)"},
+        {level:2, name:"Rajada de golpes (-1/-1)", replaces:"Rajada de golpes (-2/-2)"},
+        {level:3, name:"Rajada de golpes (+0/+0)", replaces:"Rajada de golpes (-1/-1)"},
+        {level:4, name:"Rajada de golpes (+1/+1)", replaces:"Rajada de golpes (+0/+0)"},
+        {level:5, name:"Rajada de golpes (+2/+2)", replaces:"Rajada de golpes (+1/+1)"},
+        {level:6, name:"Rajada de golpes (+3/+3)", replaces:"Rajada de golpes (+2/+2)"},
+        {level:7, name:"Rajada de golpes (+4/+4)", replaces:"Rajada de golpes (+3/+3)"},
+        {level:8, name:"Rajada de golpes (+5/+5/+0)", replaces:"Rajada de golpes (+4/+4)"},
+        {level:9, name:"Rajada de golpes (+6/+6/+1)", replaces:"Rajada de golpes (+5/+5/+0)"},
+        {level:10, name:"Rajada de golpes (+7/+7/+2)", replaces:"Rajada de golpes (+6/+6/+1)"},
+        {level:11, name:"Rajada de golpes (+8/+8/+8/+3)", replaces:"Rajada de golpes (+7/+7/+2)"},
+        {level:12, name:"Rajada de golpes (+9/+9/+9/+4)", replaces:"Rajada de golpes (+8/+8/+8/+3)"},
+        {level:14, name:"Rajada de golpes (+10/+10/+10/+5)", replaces:"Rajada de golpes (+9/+9/+9/+4)"},
+        {level:15, name:"Rajada de golpes (+11/+11/+11/+6/+1)", replaces:"Rajada de golpes (+10/+10/+10/+5)"},
+        {level:16, name:"Rajada de golpes (+12/+12/+12/+7/+2)", replaces:"Rajada de golpes (+11/+11/+11/+6/+1)"},
+        {level:18, name:"Rajada de golpes (+13/+13/+13/+8/+3)", replaces:"Rajada de golpes (+12/+12/+12/+7/+2)"},
+        {level:19, name:"Rajada de golpes (+14/+14/+14/+9/+4)", replaces:"Rajada de golpes (+13/+13/+13/+8/+3)"},
+        {level:20, name:"Rajada de golpes (+15/+15/+15/+10/+5)", replaces:"Rajada de golpes (+14/+14/+14/+9/+4)"},
+
+        {level:5, name:"Bonus de Armadura Natural +1"},
+        {level:10, name:"Bonus de Armadura Natural +2", replaces:"Bonus de Armadura Natural +1"},
+        {level:15, name:"Bonus de Armadura Natural +3", replaces:"Bonus de Armadura Natural +2"},
+        {level:20, name:"Bonus de Armadura Natural +4", replaces:"Bonus de Armadura Natural +3"},
+
+        {level:2, name:"Evasão"},
+        {level:3, name:"Mente tranquila"},
+        {level:4, name:"Golpe Ki (Mágico)"},
+        {level:4, name:"Queda Suave (6m)"},
+        {level:5, name:"Pureza Corporal"},
+        {level:6, name:"Queda Suave (9m)"},
+        {level:7, name:"Plenitude Corporal"},
+        {level:8, name:"Queda Suave (12m)"},
+        {level:9, name:"Evasão Aprimorada"},
+        {level:10, name:"Golpe Ki (Ordem)"},
+        {level:10, name:"Queda Suave (15m)"},
+        {level:11, name:"Corpo de Diamante"},
+        {level:12, name:"Passo Etéreo"},
+        {level:12, name:"Queda Suave (18m)"},
+        {level:13, name:"Alma de Diamante"},
+        {level:14, name:"Queda Suave (21m)"},
+        {level:15, name:"Mão Vibrante"},
+        {level:16, name:"Golpe Ki (Adamantina)"},
+        {level:16, name:"Queda Suave (24m)"},
+        {level:17, name:"Corpo Atemporal"},
+        {level:17, name:"Idioma do Sol e da Lua"},
+        {level:18, name:"Queda Suave (27m)"},
+        {level:19, name:"Corpo Vazio"},
+        {level:20, name:"Perfeição Corporal"},
+        {level:20, name:"Queda Suave (qualquer altura)"},
+    ],
+
+    skillPoints:function(level, intMod) {return 0;}
+};
+
+const paladin = 
+{
+    
+};
+
+const ranger = {};
+const rogue = {};
+const sorcerer = {};
+const wizzard = {};
+
+const characterClasses = 
+[
+    barbarian,
+    bard,
+    cleric,
+    druid,
+    fighter
+]
